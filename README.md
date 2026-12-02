@@ -1,69 +1,54 @@
-# React + TypeScript + Vite
+# bauzyme · 拾页
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+个人博客与 AI 分享站。**纯静态多页站点**，手写 HTML / CSS / JS，无 UI 框架、无运行时依赖；Vite 只负责打包，产物是一个 `dist/` 目录。
 
-Currently, two official plugins are available:
+## 页面
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| 文件 | 内容 |
+| --- | --- |
+| `index.html` | 首页：大标题、精选文章（1 大 3 小）、AI 卡片、联系入口 |
+| `blog.html` | 文章列表，支持按「AI 实践 / 阅读笔记 / 工作随笔」前端筛选 |
+| `article.html` | 文章详情版式示例（引文、代码块、图注、阅读进度条） |
+| `ai.html` | AI 分享：工具箱、可一键复制的提示词、模型分工表 |
+| `about.html` | 关于：正文 + 站点信息 / 联系 / 更新日志 |
 
-## Expanding the ESLint configuration
+样式与脚本各一份，五个页面共用：
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+assets/css/style.css   设计令牌、布局、组件、响应式（按区块注释分隔）
+assets/js/main.js      移动端导航 / 分类筛选 / 复制提示词 / 阅读进度 / 年份
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 本地开发
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # 本地预览，默认 http://localhost:5173
+npm run build    # 产物输出到 dist/
+npm run preview  # 预览构建结果
 ```
+
+> `main.js` 以 `type="module"` 引入。直接双击 `index.html`（file:// 协议）时脚本会被浏览器拦截，
+> 导航折叠、筛选、复制这类交互会失效——请用 `npm run dev` 或 `npm run preview` 查看。
+
+## 部署
+
+根目录 `esa.jsonc` 是腾讯云 EdgeOne Pages 的配置：`npm install` → `npm run build` → 发布 `dist/`。
+推送到 `main` 分支即自动构建，控制台不用改设置。
+
+换其他平台同理：构建命令 `npm run build`，输出目录 `dist`。
+
+## 修改指南
+
+- **改站名**：全站搜 `拾页`；副标题搜 `个人博客 / AI 手记`。
+- **加一篇文章**：复制 `article.html` → 改文件名与标题 → 替换正文；再到 `blog.html` 复制一张 `.card`，改标题、日期、链接，`data-cat` 填分类键。
+- **分类筛选**：卡片上的 `data-cat` 与筛选按钮的 `data-filter` 对应，现为 `ai` / `read` / `life`；新增分类要同时改这两处。
+- **换封面图**：把 `<div class="cover cover--a"></div>` 换成 `<img class="cover" src="assets/img/xxx.jpg" alt="">`，
+  `.cover` 已处理好圆角与裁切；图片放进自己的目录（如 `assets/img/`）就会被 Vite 打包。
+
+## 设计
+
+- 主色 `#1b4d3e` 深松绿，底色 `#faf9f6` 暖白，正文近黑 `#15171b`。
+- 正文栏宽 704px，卡片区最大 1120px；字号用 `clamp()` 流体缩放。
+- 断点：940px（两栏改一栏）、720px（导航折叠、边距收紧）。
+- 无 Cookie、无统计、无第三方字体，离线可用。

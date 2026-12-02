@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 分享 · 拾页</title>
+<meta name="description" content="每天在用的 AI 工具、提示词记录，以及一张个人经验的模型分工表。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b4d3e'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E6%8B%BE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">拾页<span class="brand__dot"></span></span>
+      <span class="brand__sub">个人博客 / AI 手记</span>
+    </a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="blog.html">文章</a>
+      <a href="ai.html" aria-current="page">AI 分享</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="page-head">
+      <p class="kicker">Toolbox</p>
+      <h1>AI 分享</h1>
+      <p>这里放我每天在用的东西。不追新，只留用得住的——能连续用一个月还没被删掉的，才写进来。</p>
+    </div>
+
+    <!-- 工具箱 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-head__num">01 / 工具箱</span>
+          <h2>三件每天都在用的事</h2>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <article class="tool">
+          <span class="tool__idx">01</span>
+          <h3>写作与润色</h3>
+          <p>先把话说清楚，再让模型改语气。顺序反过来的话，它会给你一段结构漂亮但内容空洞的文字，而且很难改回去。</p>
+          <span class="tool__tag">草稿 → 精简 → 校对</span>
+        </article>
+
+        <article class="tool">
+          <span class="tool__idx">02</span>
+          <h3>资料整理</h3>
+          <p>长文档先切块，再让模型做摘要与交叉核对。切块的时候一定要带上标题和来源，否则后面没法追溯。</p>
+          <span class="tool__tag">切片 · 定位 · 汇总</span>
+        </article>
+
+        <article class="tool">
+          <span class="tool__idx">03</span>
+          <h3>查与验</h3>
+          <p>模型给方向，搜索引擎给证据，自己给结论。三步里任何一步想省掉，最后都会以"我记错了"的形式还回来。</p>
+          <span class="tool__tag">方向 / 证据 / 判断</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 提示词 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-head__num">02 / 提示词</span>
+          <h2>存下来的几条</h2>
+        </div>
+        <span class="section-head__more" style="border:0;color:var(--ink-3);cursor:default">点右上角可复制</span>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt__head">
+          <p class="prompt__title">把草稿压到一半长度，但不许加新观点</p>
+          <button class="prompt__copy" data-copy="#p1">复制</button>
+        </div>
+        <pre id="p1">下面是一段我写的草稿。请压缩到原来的一半左右，要求：
+
+1. 不新增任何观点、例子或数据，只做删减与合并；
+2. 保留我原来的语气，不要变得更"正式"；
+3. 删完之后单独列出你删掉的三处内容，并说明为什么它们可以删。
+
+如果某一段删不动，保留原样并告诉我原因。
+
+草稿：
+{{粘贴草稿}}</pre>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt__head">
+          <p class="prompt__title">长文档定位：只回答"有没有"，不回答"是什么"</p>
+          <button class="prompt__copy" data-copy="#p2">复制</button>
+        </div>
+        <pre id="p2">我给你一份分块文档，每块开头有【编号】和标题。
+
+任务：判断每一块里是否出现与"{{主题}}"直接相关的内容。
+
+输出格式（只输出表格，不要解释）：
+编号 | 有没有(有/无) | 依据的原句（没有则留空）
+
+规则：
+- 只摘原文句子，不要改写、不要总结；
+- 找不到就当"无"，不要猜测；
+- 如果整份文档都没有，最后一行输出 NONE。</pre>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt__head">
+          <p class="prompt__title">让模型先列验收条件，再动手</p>
+          <button class="prompt__copy" data-copy="#p3">复制</button>
+        </div>
+        <pre id="p3">我要做的是：{{一句话说明任务}}
+
+第一步：先不要给方案。请列出这件事"做完了"的判断标准，
+每条都要能被检查（是/否），不超过 6 条。
+
+第二步：等我确认标准之后，再给方案。
+
+如果我的描述里有互相矛盾的地方，先指出来，不要自己替我选一个。</pre>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt__head">
+          <p class="prompt__title">自查：找出这段文字最可能错的地方</p>
+          <button class="prompt__copy" data-copy="#p4">复制</button>
+        </div>
+        <pre id="p4">请以审稿人的身份读下面这段文字，只做一件事：
+
+列出 3 处最可能出错、或者最需要核实的地方，按风险从高到低排序。
+每处说明：为什么可疑 / 应该拿什么去核对。
+
+不要改写文字，不要夸奖，不要给总体评价。
+
+文字：
+{{粘贴内容}}</pre>
+      </div>
+    </section>
+
+    <!-- 分工表 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-head__num">03 / 分工</span>
+          <h2>不同类型模型，我拿来干什么</h2>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th style="width:20%">类型</th>
+              <th style="width:30%">适合</th>
+              <th style="width:30%">不适合</th>
+              <th style="width:20%">我的用法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>通用大模型</td>
+              <td>需要判断、权衡、写得像人话的任务</td>
+              <td>大批量、格式死板的转换</td>
+              <td>写初稿、拆问题</td>
+            </tr>
+            <tr>
+              <td>小参数本地模型</td>
+              <td>格式转换、分类、初筛、离线处理敏感内容</td>
+              <td>需要常识推理的长链任务</td>
+              <td>跑批、打草稿</td>
+            </tr>
+            <tr>
+              <td>长上下文模型</td>
+              <td>整本书、整套文档里找关联</td>
+              <td>需要精确计算、逐字引用</td>
+              <td>定位与交叉比对</td>
+            </tr>
+            <tr>
+              <td>检索 + 模型</td>
+              <td>需要出处、需要时效性的事实查询</td>
+              <td>需要原创观点的写作</td>
+              <td>核实数据</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note">
+        这张表是个人使用经验，不是评测结论；不同任务上的最优选择差别很大，别把它当标准答案。
+      </p>
+    </section>
+
+    <section class="section section--tight">
+      <div class="cta">
+        <div>
+          <h2>有更好用的做法？</h2>
+          <p>我很想听。特别是那些"看起来更笨但更稳"的方案，通常比新技巧更值钱。</p>
+        </div>
+        <a class="btn btn--primary" href="about.html">写信给我 <span class="btn__arrow">→</span></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <span>© <span data-year>2026</span> 拾页 · 手写 HTML / CSS / JS</span>
+    <div class="site-footer__links">
+      <a href="index.html">首页</a>
+      <a href="blog.html">文章</a>
+      <a href="about.html">关于</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我用三个月，把 AI 塞进了每天的工作流 · 拾页</title>
+<meta name="description" content="不是让模型替我写东西，而是让它接住那些必须做但不值得思考的环节。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b4d3e'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E6%8B%BE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">拾页<span class="brand__dot"></span></span>
+      <span class="brand__sub">个人博客 / AI 手记</span>
+    </a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="blog.html" aria-current="page">文章</a>
+      <a href="ai.html">AI 分享</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="article-head">
+      <div class="article-head__meta">
+        <span class="tag">AI 实践</span>
+        <span>2026 年 11 月 28 日</span>
+        <span>·</span>
+        <span>约 3200 字，12 分钟</span>
+      </div>
+      <h1>我用三个月，把 AI 塞进了每天的工作流</h1>
+      <p class="article-head__lead">
+        不是让模型替我写东西，而是让它接住那些"必须做但不值得思考"的环节。
+        三个月后我算了一笔账：省下的是时间，付出的是校对。
+      </p>
+      <div class="cover cover--a article-cover"></div>
+    </div>
+
+    <article class="prose">
+
+      <p>
+        三月初的时候，我对 AI 的态度还挺矛盾：一边觉得它确实能省事，一边又觉得每次用它都像在开盲盒——
+        有时候一句话就出结果，有时候改五轮还不如自己动手。三个月过去，这个矛盾没有消失，但我找到了一条能稳定走下去的路。
+      </p>
+
+      <h2>起点：先分清哪两件事</h2>
+
+      <p>
+        我做的第一件事不是找工具，而是把手头的事分成两类。这个分类看起来很笨，但它决定了后面所有的取舍：
+      </p>
+
+      <ul>
+        <li><strong>必须做，但不值得思考的事</strong>：格式转换、字段对照、把散落的记录归并成一张表。</li>
+        <li><strong>值得思考，但做起来累的事</strong>：判断某个方案的风险、把模糊的想法整理成能给别人看的文字。</li>
+      </ul>
+
+      <p>
+        第一类交给模型，几乎是稳赚的——即使它错了，我也能一眼看出来。第二类交给模型，必须留一道人闸门，
+        而闸门开在哪里，是我这三个月学到最重要的东西。
+      </p>
+
+      <blockquote>
+        <p>让模型做"能被一眼验证"的事，比让它做"看起来很聪明"的事，回报率高得多。</p>
+      </blockquote>
+
+      <h2>第一步：把重复的事交出去</h2>
+
+      <p>
+        我先从最不起眼的地方开始：把每次都要重写的模板文字、要按固定规则拆分的记录，写成一个固定的指令。
+        不是每次重新描述需求，而是存成一个可以反复调用的"小工具"。
+      </p>
+
+      <p>
+        关键在<strong>输出格式必须唯一</strong>。只要模型有两个合理的选择，它就会在两次运行里给出两种结果，
+        而我每次都得重新检查——省下来的时间又还回去了。
+      </p>
+
+      <pre><code>角色：你是一个数据转换器，不做解释、不加评论。
+输入：一段自由格式的记录。
+输出：严格按下面的字段顺序，用 | 分隔，缺失写空，不确定写 ?
+
+日期|类别|金额|备注
+
+如果输入缺少"日期"，整行输出 SKIP。</code></pre>
+
+      <p>
+        这段指令服役了三个月，改过两次，都是因为我自己发现了没想到的边界情况。它不好看，但它每天都在干活。
+      </p>
+
+      <h2>第二步：让它读我的资料，而不是读整个互联网</h2>
+
+      <p>
+        第二步遇到的坑比第一步大得多。我一开始的做法是：把一份长文档丢进去，然后问"总结一下"。
+        得到的东西通常很通顺，也很空——基本是开头几页的复述。
+      </p>
+
+      <p>
+        后来改成三步：先切块，每块带一个明确的标题；再让模型只回答"这一块里有没有提到 X"；
+        最后才让它综合。多花了两次调用，但答案第一次变得可以核对。
+      </p>
+
+      <figure>
+        <div class="cover cover--b"></div>
+        <figcaption>图 1：切块 → 定位 → 综合。中间那步只做"有没有"，不做"是什么"。</figcaption>
+      </figure>
+
+      <h2>第三步：留一个人工闸门</h2>
+
+      <p>
+        前两步跑顺之后，很容易产生一种错觉：既然它做得不错，那就都交给它。我在这上面栽过两次，
+        都是那种"看着完全没问题，但事实上错了一处关键数字"的错。
+      </p>
+
+      <h3>我的闸门规则</h3>
+
+      <ol>
+        <li><strong>凡是会流到别人手上的东西，必须自己看一遍全文</strong>，不能只看结论。</li>
+        <li><strong>凡是数字，回到源头核对</strong>，不接受模型自己算出来的结果。</li>
+        <li><strong>凡是它说得特别流畅的地方，多留一秒</strong>——流畅不等于正确。</li>
+      </ol>
+
+      <p>
+        这三条听起来像常识，但我发现只要状态一放松，第一条就会先被跳过。
+      </p>
+
+      <h2>三个月后，算一笔账</h2>
+
+      <p>
+        省下来的时间大概是每天四十分钟到一个小时。但真正的变化不在这儿——
+        以前那些"反正要做、做完就忘"的事，现在几乎不占我的注意力了，脑子里空出来的位置可以用来想别的问题。
+      </p>
+
+      <p>
+        代价也很实在：我花在<em>核对</em>上的时间变多了，而且这种核对比自己从头做更枯燥。
+        如果哪一天我省掉了核对，那我不是提高了效率，只是把风险往后推了。
+      </p>
+
+      <hr>
+
+      <p>
+        所以如果有人问我"该怎么开始"，我的答案会很朴素：
+        先找一件你每天都要做、做错了一眼能看出来、而且你并不享受的事，把它交出去。
+        别从最重要的那件事开始。
+      </p>
+
+    </article>
+
+    <div class="article-foot">
+      <span>写于 2026 年 11 月 28 日 · 文中数据为示例</span>
+      <div class="article-nav">
+        <a href="blog.html">← 返回列表</a>
+        <a href="ai.html">AI 工具箱 →</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <span>© <span data-year>2026</span> 拾页 · 手写 HTML / CSS / JS</span>
+    <div class="site-footer__links">
+      <a href="index.html">首页</a>
+      <a href="blog.html">文章</a>
+      <a href="about.html">关于</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,13 +1,171 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾页 · 个人博客与 AI 分享</title>
+<meta name="description" content="一个手写的个人博客：记录我和 AI 协作的日常、读过的书，以及一些没想明白的问题。">
+<meta property="og:title" content="拾页 · 个人博客与 AI 分享">
+<meta property="og:description" content="记录我和 AI 协作的日常、读过的书，以及一些没想明白的问题。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b4d3e'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E6%8B%BE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">拾页<span class="brand__dot"></span></span>
+      <span class="brand__sub">个人博客 / AI 手记</span>
+    </a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="blog.html">文章</a>
+      <a href="ai.html">AI 分享</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">写作 · 思考 · 与模型协作</p>
+      <h1>把 AI 用成<em>手艺</em>，<br>而不是玩具。</h1>
+      <p class="hero__lead">
+        这里放我每天和模型打交道的实验、失败，还有一点点心得。
+        没有速成方法论，只有能复现的过程——包括那些最后没跑通的。
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="article.html">读最新一篇 <span class="btn__arrow">→</span></a>
+        <a class="btn btn--ghost" href="ai.html">看 AI 工具箱</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选文章 -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-head__num">01 / 精选</span>
+          <h2>最近在写的</h2>
+        </div>
+        <a class="section-head__more" href="blog.html">全部文章 →</a>
+      </div>
+
+      <div class="featured">
+        <a class="card card--lead" href="article.html">
+          <div class="cover cover--a cover--hero"></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span>AI 实践</span><span class="dot"></span>
+              <span>2026 年 11 月 28 日</span><span class="dot"></span>
+              <span>12 分钟</span>
+            </div>
+            <h3 class="card__title">我用三个月，把 AI 塞进了每天的工作流</h3>
+            <p class="card__excerpt">
+              不是让模型替我写东西，而是让它接住那些"必须做但不值得思考"的环节。
+              三个月后我算了一笔账：省下的是时间，付出的是校对。
+            </p>
+          </div>
+        </a>
+
+        <div class="featured__side">
+          <a class="card card--mini" href="article.html">
+            <div class="cover cover--b"></div>
+            <div class="card__body">
+              <div class="card__meta"><span>阅读笔记</span><span class="dot"></span><span>11 月 12 日</span></div>
+              <h3 class="card__title">《The Art of Noticing》读后：注意力是可以练的</h3>
+            </div>
+          </a>
+
+          <a class="card card--mini" href="article.html">
+            <div class="cover cover--c"></div>
+            <div class="card__body">
+              <div class="card__meta"><span>工作随笔</span><span class="dot"></span><span>10 月 30 日</span></div>
+              <h3 class="card__title">为什么我不再追求"完美的提示词"</h3>
+            </div>
+          </a>
+
+          <a class="card card--mini" href="article.html">
+            <div class="cover cover--d"></div>
+            <div class="card__body">
+              <div class="card__meta"><span>AI 实践</span><span class="dot"></span><span>10 月 18 日</span></div>
+              <h3 class="card__title">本地小模型跑在旧笔记本上，够用吗</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 速记 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-head__num">02 / 速记</span>
+          <h2>AI 卡片</h2>
+        </div>
+        <a class="section-head__more" href="ai.html">工具箱与提示词 →</a>
+      </div>
+
+      <div class="tool-grid">
+        <article class="tool">
+          <span class="tool__idx">2026.11.26</span>
+          <h3>什么时候该换一个更小的模型</h3>
+          <p>任务越窄、格式越固定，小模型越占优。真正需要大模型的地方，往往是"你得先替我想清楚要什么"。</p>
+          <span class="tool__tag">模型选择</span>
+        </article>
+
+        <article class="tool">
+          <span class="tool__idx">2026.11.19</span>
+          <h3>让模型自己写测试，比让它写代码更靠谱</h3>
+          <p>先让它把验收条件写成可执行的用例，再让它实现。约束在前，返工在后——顺序反过来基本一定失败。</p>
+          <span class="tool__tag">工作流</span>
+        </article>
+
+        <article class="tool">
+          <span class="tool__idx">2026.11.08</span>
+          <h3>长文档不是丢进去就有答案</h3>
+          <p>先切块、再定位、最后交叉核对。直接问"总结一下"得到的东西，通常只是开头三页的复述。</p>
+          <span class="tool__tag">检索</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>想聊点什么？</h2>
+          <p>这个站没有评论、没有订阅表单、也不收集任何数据。想讨论某篇文章，直接写信给我就好。</p>
+        </div>
+        <a class="btn btn--primary" href="about.html">联系我 <span class="btn__arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <span>© <span data-year>2026</span> 拾页 · 手写 HTML / CSS / JS</span>
+    <div class="site-footer__links">
+      <a href="blog.html">文章</a>
+      <a href="ai.html">AI 分享</a>
+      <a href="about.html">关于</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
 </html>
