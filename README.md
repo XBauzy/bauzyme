@@ -17,6 +17,7 @@
 ```
 assets/css/style.css   设计令牌、布局、组件、响应式（按区块注释分隔）
 assets/js/main.js      移动端导航 / 分类筛选 / 复制提示词 / 阅读进度 / 年份
+assets/img/cover.jpg   全站默认封面图（1000×1334，约 230KB）
 ```
 
 ## 本地开发
@@ -45,6 +46,19 @@ npm run preview  # 预览构建结果
 - **分类筛选**：卡片上的 `data-cat` 与筛选按钮的 `data-filter` 对应，现为 `ai` / `read` / `life`；新增分类要同时改这两处。
 - **换封面图**：把 `<div class="cover cover--a"></div>` 换成 `<img class="cover" src="assets/img/xxx.jpg" alt="">`，
   `.cover` 已处理好圆角与裁切；图片放进自己的目录（如 `assets/img/`）就会被 Vite 打包。
+
+## 封面图怎么换
+
+全站封面现在都指向 `assets/img/cover.jpg`。换法有两种：
+
+1. **整体替换**：直接用新图片覆盖 `assets/img/cover.jpg`（同名即可，不用改任何 HTML）。
+2. **单篇换图**：把某一篇的 `<img class="cover" src="assets/img/cover.jpg" ...>` 改成自己的图片路径。
+
+裁切：不同位置的比例不同——首页大卡 16:9、文章头图 21:9、列表页 16:9、侧栏小卡 1:1，
+图片一律 `object-fit: cover` 裁切，不会变形。焦点位置由 `assets/css/style.css` 里
+`img.cover { object-position: 50% 38% }` 控制，想让画面偏上或偏下改这个百分比即可。
+
+建议上传前压到 **宽度 1000–1200px、200KB 左右**，页面加载更快。
 
 ## 设计
 
